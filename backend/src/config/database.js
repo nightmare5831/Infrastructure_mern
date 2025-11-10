@@ -1,18 +1,15 @@
-// src/config/database.js
-import mongoose from "mongoose";
-import dotenv from "dotenv";
+import mongoose from 'mongoose';
 
-dotenv.config();
-
-const connectDB = async () => {
-  console.log("🔗 Connecting to MongoDB...", process.env.MONGO_URI);
+export const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGO_URI);
-    console.log(`✅ MongoDB connected: ${conn.connection.host}`);
+    // Connect with Mongoose using MongoDB Atlas recommended settings
+    await mongoose.connect(process.env.MONGODB_URI);
+
+    // Send a ping to confirm a successful connection
+    await mongoose.connection.db.admin().command({ ping: 1 });
+    console.log('Pinged your deployment. You successfully connected to MongoDB!');
   } catch (error) {
-    console.error("❌ MongoDB connection failed:", error.message);
+    console.error('MongoDB connection error:', error);
     process.exit(1);
   }
 };
-
-export default connectDB;
